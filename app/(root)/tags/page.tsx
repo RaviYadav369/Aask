@@ -18,9 +18,9 @@ const page = async ({searchParams}:SearchParamsProps) => {
   
   return (
     <>
-      <h1 className="h1-bold text-dark100_light900">ALL Tags</h1>
+      <h1 className="sm:h1-bold h3-bold text-dark100_light900">ALL Tags</h1>
 
-      <div className="mt-11 flex justify-between gap-5 max-sm:flex-col sm:items-center">
+      <div className="sm:mt-11 mt-5 flex justify-between gap-5 max-sm:flex-col sm:items-center">
         <LocalSearch
           route="/tags"
           iconPosition="left"
@@ -30,10 +30,10 @@ const page = async ({searchParams}:SearchParamsProps) => {
         />
         <Filter
           filters={TagFilters}
-          otherClasses="min-h-[56px] sm:min-w-[170px]"
+          otherClasses="sm:min-h-[56px] min-h-[40px] sm:min-w-[170px]"
         />
       </div>
-      <section className="mt-12 flex flex-wrap gap-4">
+      <section className="sm:mt-12 mt-4 flex flex-wrap gap-4">
         {results.tags.length > 0 ? (
           results.tags.map((tag) =>( 
           <TagCard 
@@ -50,7 +50,7 @@ const page = async ({searchParams}:SearchParamsProps) => {
           />
         )}
       </section>
-      <div className="mt-10 ">
+      <div className="sm:mt-5 mt-3 ">
         <Pagination
           pageNumber={searchParams?.page ? +searchParams.page : 1}
           isNext={results!.isNext}

@@ -30,14 +30,14 @@ const AllAnswers = async ({
     sortBy: filter,
   });
   return (
-    <div className="mt-11">
+    <div className="sm:mt-11 mt-5">
       <div className="flex items-center justify-between">
         <h3 className="primary-text-gradient">{totalAnswers} Answers</h3>
-        <Filter filters={AnswerFilters} />
+        <Filter filters={AnswerFilters} containerClasses="min-h-[40px] sm:min-h-[56px]" />
       </div>
       <div>
         {result.answers.map((answer) => (
-          <article key={answer._id} className="light-border border-b pt-10">
+          <article key={answer._id} className="light-border border-b sm:pt-10 pt-5">
             <div className="flex items-center justify-between">
               <div className=" flex flex-1 justify-between gap-5 sm:flex-row sm:items-center sm:gap-2 ">
                 <Link
@@ -52,7 +52,7 @@ const AllAnswers = async ({
                     className="rounded-full object-cover max-sm:mt-0.5"
                   />
                   <div className="flex flex-col sm:flex-row sm:items-center">
-                    <p className="body-semibold text-lg text-dark300_light700">
+                    <p className="body-semibold paragraph-semibold text-dark300_light700">
                       {answer.author.name}
                     </p>
                     <p className="small-regular text-light400_light500 mt-0.5 line-clamp-1 ml-0.5">
@@ -79,7 +79,7 @@ const AllAnswers = async ({
           </article>
         ))}
       </div>
-      <div className="mt-10 ">
+      <div className="sm:mt-5 mt-3 ">
         <Pagination pageNumber={page ? +page : 1} isNext={result!.isNext} />
       </div>
     </div>

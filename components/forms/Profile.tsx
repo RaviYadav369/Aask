@@ -54,12 +54,12 @@ const Profile = ({ userId, userDetail }: Props) => {
   }
   return (
     <>
-      <h1 className="h1-bold text-dark100_light900">Edit Profile</h1>
+      <h1 className="sm:h1-bold h3-bold text-dark100_light900">Edit Profile</h1>
       <div className="mt-5">
         <Form {...form}>
           <form
             onSubmit={form.handleSubmit(onSubmit)}
-            className="flex flex-col w-full gap-10 mt-5"
+            className="flex flex-col w-full sm:gap-10 gap-4 mt-5"
           >
             <FormField
               control={form.control}
@@ -73,7 +73,7 @@ const Profile = ({ userId, userDetail }: Props) => {
                     <Input
                       placeholder="John Doe"
                       {...field}
-                      className="no-focus paragraph-regular text-dark300_light700 min-h-[56px] border background-light900_dark300"
+                      className="no-focus paragraph-regular text-dark300_light700 sm:min-h-[56px] border background-light900_dark300"
                     />
                   </FormControl>
                   <FormMessage className="text-red-500" />
@@ -92,7 +92,7 @@ const Profile = ({ userId, userDetail }: Props) => {
                     <Input
                       placeholder="JohnDoe123"
                       {...field}
-                      className="no-focus paragraph-regular text-dark300_light700 min-h-[56px] border background-light900_dark300"
+                      className="no-focus paragraph-regular text-dark300_light700 sm:min-h-[56px] min-h-[40px] border background-light900_dark300"
                     />
                   </FormControl>
                   <FormMessage className="text-red-500" />
@@ -111,7 +111,7 @@ const Profile = ({ userId, userDetail }: Props) => {
                     <Input
                       placeholder="www.johndoe.com"
                       {...field}
-                      className="no-focus paragraph-regular text-dark300_light700 min-h-[56px] border background-light900_dark300"
+                      className="no-focus paragraph-regular text-dark300_light700 sm:min-h-[56px] min-h-[40px] border background-light900_dark300"
                     />
                   </FormControl>
                   <FormMessage className="text-red-500" />
@@ -130,7 +130,7 @@ const Profile = ({ userId, userDetail }: Props) => {
                     <Input
                       placeholder="london uk"
                       {...field}
-                      className="no-focus paragraph-regular text-dark300_light700 min-h-[56px] border background-light900_dark300"
+                      className="no-focus paragraph-regular text-dark300_light700 sm:min-h-[56px] min-h-[40px] border background-light900_dark300"
                     />
                   </FormControl>
                   <FormMessage className="text-red-500" />
@@ -149,7 +149,7 @@ const Profile = ({ userId, userDetail }: Props) => {
                     <Input
                       placeholder="John Doe"
                       {...field}
-                      className="no-focus paragraph-regular text-dark300_light700 min-h-[56px] border background-light900_dark300"
+                      className="no-focus paragraph-regular text-dark300_light700 sm:min-h-[56px] min-h-[40px] border background-light900_dark300"
                     />
                   </FormControl>
                   <FormMessage className="text-red-500" />

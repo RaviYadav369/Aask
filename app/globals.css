@@ -7,6 +7,17 @@ body {
   font-family: "Inter", sans-serif;
 }
 
+pre[class*="language-"] {
+  width: 100% !important;
+}
+@media (max-width: 640px) {
+  pre[class*="language-"] {
+    width: 370px !important;
+  }
+}
+
+
+
 @layer utilities {
       .flex-center {
         @apply flex justify-center items-center;

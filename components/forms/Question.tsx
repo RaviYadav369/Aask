@@ -33,7 +33,6 @@ interface Props {
 }
 
 const Question = ({ mongoUserId, type, qusetionDetails }: Props) => {
-  console.log(qusetionDetails);
   const router = useRouter();
   const pathname = usePathname();
   const { mode } = useTheme();
@@ -123,7 +122,7 @@ const Question = ({ mongoUserId, type, qusetionDetails }: Props) => {
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(onSubmit)}
-          className="flex flex-col w-full gap-10 mt-5"
+          className="flex flex-col w-full sm:gap-10 gap-5 sm:mt-5 mt-1"
         >
           <FormField
             control={form.control}
@@ -133,14 +132,14 @@ const Question = ({ mongoUserId, type, qusetionDetails }: Props) => {
                 <FormLabel className="paragraph-semibold text-dark400_light800">
                   Question Title <span className="text-primary-500">*</span>
                 </FormLabel>
-                <FormControl className="mt-3.5">
+                <FormControl className="sm:mt-3.5">
                   <Input
                     placeholder="shadcn"
                     {...field}
-                    className="no-focus paragraph-regular text-dark300_light700 min-h-[56px] border background-light900_dark300"
+                    className="no-focus paragraph-regular text-dark300_light700 sm:min-h-[56px] min-h-[40px] border background-light900_dark300"
                   />
                 </FormControl>
-                <FormDescription className="body-regular mt-2.5 text-light-500">
+                <FormDescription className="sm:body-regular subtle-regular text-light-500">
                   Be specific and imagine you&apos;re asking a question to
                   another person
                 </FormDescription>
@@ -220,7 +219,7 @@ const Question = ({ mongoUserId, type, qusetionDetails }: Props) => {
                       placeholder="Add tags..."
                       disabled={type === "edit"}
                       onKeyDown={(e) => handleInputKeyDown(e, field)}
-                      className="no-focus paragraph-regular text-dark300_light700 min-h-[56px] border background-light900_dark300"
+                      className="no-focus paragraph-regular text-dark300_light700 sm:min-h-[56px] min-h-[40px] border background-light900_dark300"
                     />
                     {field.value.length > 0 && (
                       <div className="flex-start mt-2.5 gap-2.5">

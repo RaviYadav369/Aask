@@ -11,8 +11,8 @@ const page = async () => {
 
   return (
     <div>
-      <h1 className="h1-bold text-dark100_light900">Ask a question</h1>
-      <div className="mt-9">
+      <h1 className="sm:h1-bold h3-bold text-dark100_light900">Ask a question</h1>
+      <div className="sm:mt-9 mt-4">
         <Question mongoUserId={JSON.stringify(mongoUser._id)} type="create" />
       </div>
     </div>

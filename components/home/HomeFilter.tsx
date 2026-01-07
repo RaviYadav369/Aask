@@ -30,7 +30,7 @@ const HomeFilter = () => {
   };
 
   return (
-    <div className="mt-10 hidden flex-wrap gap-3 md:flex">
+    <div className="mt-8 hidden flex-wrap gap-3 md:flex">
       {HomePageFilters.map((item) => (
         <Button
           key={item.value}

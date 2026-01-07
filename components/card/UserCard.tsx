@@ -22,7 +22,7 @@ const UserCard = async ({ user }: Props) => {
       href={`profile/${user.clerkId}`}
       className=" shadow-light100_darknone max-xs:min-w-full xs:w-[260px] w-full"
     >
-      <article className="background-light900_dark200 light-border flex flex-col items-center justify-center  rounded-2xl border p-8 ">
+      <article className="background-light900_dark200 light-border flex sm:flex-col flex-row items-center sm:justify-center justify-around rounded-2xl border sm:p-8 p-3 ">
         <Image
           src={user.picture}
           alt="user profile picture"
@@ -30,11 +30,13 @@ const UserCard = async ({ user }: Props) => {
           height={100}
           className="rounded-full"
         />
-        <div className="mt-4 text-center text-dark500_light500">
+        <div>
+
+        <div className="mt-4 sm:h3-bold body-regular text-center text-dark500_light500">
           {user.name}
-          <p className="h3-bold text-dark500_light500 mt-2">@{user.username}</p>
+          <p className="sm:h3-bold small-regular text-dark500_light500 sm:mt-2 mt-1">@{user.username}</p>
         </div>
-        <div className="mt-5 ">
+        <div className="sm:mt-5 mt-3 ">
           {interactedTags.length > 0 ? (
             <div className="flex items-center gap-2">
               {interactedTags.map((tag) => (
@@ -44,6 +46,7 @@ const UserCard = async ({ user }: Props) => {
           ) : (
             <Badge>No Tags Yet</Badge>
           )}
+        </div>
         </div>
       </article>
     </Link>

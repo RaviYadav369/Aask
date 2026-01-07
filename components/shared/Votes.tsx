@@ -101,7 +101,7 @@ const Votes = ({
 
   return (
     <>
-      <div className="flex gap-5">
+      <div className="flex sm:gap-5 gap-2">
         <div className="flex-center gap-2.5">
           <div className="flex-center gap-1.5">
             <Image

@@ -33,7 +33,7 @@ const ParsedHtml = ({ data }: Props) => {
   useEffect(() => {
     Prism.highlightAll();
   }, []);
-  return <div className="text-dark200_light900 my-5">{parse(data)}</div>;
+  return <div className="text-dark200_light900 sm:my-5 my-2 sm:paragraph-regular small-regular">{parse(data)}</div>;
 };
 
 export default ParsedHtml;

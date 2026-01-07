@@ -16,23 +16,23 @@ const page = async ({ params, searchParams }: URLProps) => {
   const userInfo = await getUserInfo({ userId: params.id });
   return (
     <>
-      <div className="flex flex-col-reverse items-start justify-between sm:flex-row">
-        <div className="flex flex-col items-start gap-4 lg:flex-row">
+      <div className="sm:flex relative flex-col-reverse items-start justify-between sm:flex-row">
+        <div className="flex flex-col items-start sm:gap-4 gap-2 lg:flex-row">
           <Image
             src={userInfo?.user.picture}
             alt="profile image"
             width={140}
             height={140}
-            className="rounded-full object-cover"
+            className="rounded-full object-cover w-20 h-20"
           />
-          <div className="mt-3">
-            <h2 className="h2-bold text-dark100_light900">
+          <div className="sm:mt-3 mt-1">
+            <h2 className="sm:h2-bold body-regular  text-dark100_light900">
               {userInfo.user.name}
             </h2>
-            <p className="paragraph-regular text-dark200_light800">
+          <p className="sm:paragraph-regular small-regular text-dark200_light800">
               @{userInfo.user.username}
             </p>
-            <div className="flex mt-5 flex-wrap items-center justify-start gap-5 ">
+            <div className="flex sm:mt-5 mt-2 flex-wrap items-center justify-start sm:gap-5 gap-2 ">
               {userInfo.user?.portfoliowebsite && (
                 <ProfileLink
                   imgUrl="/assets/icons/link.svg"
@@ -49,20 +49,35 @@ const page = async ({ params, searchParams }: URLProps) => {
               <ProfileLink
                 imgUrl="/assets/icons/calendar.svg"
                 title={`Joined ${getMonthAndYear(userInfo.user.joinedAt)}`}
+
               />
             </div>
             {userInfo.user?.bio && (
-              <p className="paragraph-regular text-dark400_light800 mt-5">
+              <p className="sm:paragraph-regular small-regular text-dark400_light800 sm:mt-5 mt-2">
                 {userInfo.user.bio}
               </p>
             )}
           </div>
         </div>
-        <div className="flex justify-end max-sm:mb-5 max-sm:w-full sm:mt-3">
+        <div className="absolute top-3 right-3 sm:hidden">
           <SignedIn>
             {clerkId === userInfo.user.clerkId && (
               <Link href={`/profile/edit/${clerkId}`}>
-                <Button className="paragraph-medium btn-secondary text-dark300_light900 min-h-[46px] min-w-[175px] px-4 py-3">
+                <Image  
+                src="/assets/icons/edit.svg"
+                alt="star"
+                width={20}
+                height={20}
+                className="object-contain" />
+              </Link>
+            )}
+          </SignedIn>
+        </div>
+        <div className="sm:flex hidden justify-end sm:mb-5 max-sm:w-full sm:mt-3">
+          <SignedIn>
+            {clerkId === userInfo.user.clerkId && (
+              <Link href={`/profile/edit/${clerkId}`}>
+                <Button className="sm:paragraph-regular small-regular btn-secondary text-dark300_light900 sm:min-h-[46px] sm:min-w-[175px] sm:px-4 px-2 py-1 sm:py-3">
                   Edit Profile
                 </Button>
               </Link>
@@ -77,18 +92,18 @@ const page = async ({ params, searchParams }: URLProps) => {
           reputation={userInfo.user.reputation}
         />
       </div>
-      <div className="mt-10 flex gap-10">
+      <div className="sm:mt-8 mt-5 flex sm:gap-10 gap-5">
         <Tabs defaultValue="top-posts" className="flex-1">
-          <TabsList className="inline-flex h-9 items-center justify-center rounded-lg bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400 background-light800_dark400 min-h-[42px] p-1">
+          <TabsList className="inline-flex sm:h-9 h-4 items-center justify-center rounded-lg bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400 background-light800_dark400 min-h-[42px] p-1">
             <TabsTrigger value="top-posts" className="tab">
-              Top Posts
+              Top Posts 
             </TabsTrigger>
             <TabsTrigger value="answers" className="tab">
               Answers
             </TabsTrigger>
           </TabsList>
           <TabsContent value="top-posts">
-            <div className="mt-10 flex w-full flex-col gap-6">
+            <div className="sm:mt-8 mt-5 flex w-full flex-col gap-2">
               <QuestionTab
                 searchParams={searchParams}
                 userId={userInfo.user._id}
@@ -97,7 +112,7 @@ const page = async ({ params, searchParams }: URLProps) => {
             </div>
           </TabsContent>
           <TabsContent value="answers">
-            <div className="mt-10 flex w-full flex-col gap-6">
+            <div className="sm:mt-8 mt-5 flex w-full flex-col gap-2">
               <AnswerTab
                 searchParams={searchParams}
                 userId={userInfo.user._id}

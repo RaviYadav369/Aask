@@ -20,9 +20,9 @@ export default async function Home({ searchParams }: SearchParamsProps) {
 
   return (
     <>
-      <h1 className="h1-bold text-dark100_light900">Saved QUESTION</h1>
+      <h1 className="sm:h1-bold h3-bold text-dark100_light900">Saved QUESTION</h1>
 
-      <div className="mt-11 flex justify-between max-sm:flex-col sm:items-center gap-5">
+      <div className="sm:mt-11 mt-5 flex justify-between max-sm:flex-col sm:items-center sm:gap-5 gap-3">
         <LocalSearch
           route="/"
           iconPosition="left"
@@ -32,11 +32,11 @@ export default async function Home({ searchParams }: SearchParamsProps) {
         />
         <Filter
           filters={QuestionFilters}
-          otherClasses="min-h-[56px] sm:min-w-[170px]"
+          otherClasses="sm:min-h-[56px] min-h-[40px] sm:min-w-[170px]"
           containerClasses="max-md:flex"
         />
       </div>
-      <div className="mt-10 flex w-full flex-col gap-6">
+      <div className="sm:mt-8 mt-5 flex w-full flex-col gap-6">
         {result?.questions?.length ? (
           result?.questions.map((question: any) => (
             <QuestionCard
@@ -62,7 +62,7 @@ export default async function Home({ searchParams }: SearchParamsProps) {
           />
         )}
       </div>
-      <div className="mt-10 ">
+      <div className="sm:mt-5 mt-3 ">
         <Pagination
           pageNumber={searchParams?.page ? +searchParams.page : 1}
           isNext={result!.isNext}

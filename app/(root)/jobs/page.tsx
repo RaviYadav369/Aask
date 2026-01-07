@@ -16,9 +16,9 @@ export default async function Home() {
 
   return (
     <>
-      <h1 className="h1-bold text-dark100_light900">Jobs</h1>
+      <h1 className="sm:h1-bold h3-bold text-dark100_light900">Jobs</h1>
 
-      <div className="mt-11 flex justify-between max-sm:flex-col sm:items-center gap-5">
+      <div className="sm:mt-8 mt-4 flex justify-between max-sm:flex-col sm:items-center gap-5">
         <LocalSearch
           route="/"
           iconPosition="left"
@@ -28,11 +28,11 @@ export default async function Home() {
         />
         <Filter
           filters={QuestionFilters}
-          otherClasses="min-h-[56px] sm:min-w-[170px]"
+          otherClasses="sm:min-h-[56px] min-h-[40px]  sm:min-w-[170px]"
           containerClasses="max-md:flex"
         />
       </div>
-      <div className="mt-10 flex w-full flex-col gap-6">
+      <div className="mt-8 flex w-full flex-col gap-6">
         <NoResult
           title="There is no Jobs to show"
           description="Be the first to break the silence! 🚀 Ask a Question and kickstart the
@@ -42,7 +42,7 @@ export default async function Home() {
           linkTitle="Post a job"
         />
       </div>
-      <div className="mt-10 ">
+      <div className="sm:mt-5 mt-3 ">
         {/* <Pagination
           pageNumber={searchParams?.page ? +searchParams.page : 1}
           isNext={result!.isNext}

@@ -8,7 +8,7 @@ import GlobalSearch from "../search/GlobalSearch";
 
 const Navbar = () => {
   return (
-    <nav className="flex-between background-light900_dark200 fixed z-50 w-full gap-5 shadow-light-300 dark:shadow-none sm:px-12 p-6">
+    <nav className="flex-between background-light900_dark200 fixed z-50 w-full gap-5 shadow-light-300 dark:shadow-none p-2 sm:p-3 md:p-6">
       <Link href="/" className="flex items-center gap-1">
         <Image
           src="/assets/images/site-logo.svg"

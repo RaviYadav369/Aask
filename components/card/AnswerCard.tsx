@@ -15,7 +15,7 @@ interface Props {
   author: {
     _id: string;
     name: string;
-    clerkId:string;
+    clerkId: string;
     picture: string;
   };
   createdAt: Date;
@@ -33,9 +33,9 @@ const AnswerCard = ({
   const showEditDelete = clerkId && clerkId === author.clerkId
   return (
     <>
-      <div className="card-wrapper rounded-[10px] p-9 sm:px-11">
-        <div className="flex flex-col-reverse items-start justify-between gap-5 sm:flex-row">
-          <div>
+      <div className="card-wrapper rounded-[10px] p-2">
+        <div className="sm:flex relative sm:items-start sm:justify-between sm:gap-3 gap-1 sm:flex-row">
+          <div className="flex-between sm:mt-3 mt-3 w-full flex-wrap ">
             <Metric
               imgUrl={author.picture}
               alt="user"
@@ -49,18 +49,31 @@ const AnswerCard = ({
               {getTimeStamp(createdAt)}
             </span>
           </div>
-          <SignedIn>
-          {showEditDelete && (
+          <div className="absolute top-8 right-1 sm:hidden">
+            <SignedIn>
+              {showEditDelete && (
 
-            <EditDeleteIcons
-            type="answer"
-            itemId = {JSON.stringify(_id)}            
-            />
-          )}
-        </SignedIn>
+                <EditDeleteIcons
+                  type="answer"
+                  itemId={JSON.stringify(_id)}
+                />
+              )}
+            </SignedIn>
+          </div>
+          <div className="hidden sm:block">
+            <SignedIn>
+              {showEditDelete && (
+
+                <EditDeleteIcons
+                  type="answer"
+                  itemId={JSON.stringify(_id)}
+                />
+              )}
+            </SignedIn>
+          </div>
         </div>
 
-        <div className=" mt-6 w-full flex-wrap ">
+        <div className=" sm:mt-4 mt-3 max-w-fit flex-wrap ">
           <ParsedHtml data={content} />
         </div>
       </div>

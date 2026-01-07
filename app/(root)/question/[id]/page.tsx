@@ -14,7 +14,6 @@ import Votes from "@/components/shared/Votes";
 
 const page = async ({ params, searchParams }: any) => {
   const result = await getAllQuestionsById({ questionId: params.id });
-  console.log("Question ID", result);
   const { userId } = auth();
   let mongoUser;
   if (userId) {
@@ -23,7 +22,7 @@ const page = async ({ params, searchParams }: any) => {
   return (
     <>
       <div className="flex w-full flex-col justify-start overflow-hidden">
-        <div className="flex w-full flex-row justify-between gap-5 sm:items-center sm:gap-2">
+        <div className="flex w-full flex-row justify-between sm:gap-5 sm:items-center gap-2">
           <Link
             href={`profile/${result.author.clerkId}`}
             className="flex items-center justify-start gap-1"
@@ -35,7 +34,7 @@ const page = async ({ params, searchParams }: any) => {
               height={22}
               className="rounded-full"
             />
-            <p className="paragraph-semibold text-dark300_light700">
+            <p className="sm:paragraph-semibold body-semibold text-dark300_light700">
               {result.author.name}
             </p>
           </Link>
@@ -52,11 +51,11 @@ const page = async ({ params, searchParams }: any) => {
             />
           </div>
         </div>
-        <h2 className="h2-semibold text-dark200_light900 mt-3.5">
+        <h2 className="sm:h2-semibold body-semibold text-dark200_light900 mt-3.5">
           {result.title}
         </h2>
       </div>
-      <div className="mb-8 mt-5 flex flex-wrap gap-4">
+      <div className="sm:mb-8 mb-4 sm:mt-5 mt-2 flex flex-wrap sm:gap-4 gap-2">
         <Metric
           imgUrl="../../assets/icons/clock.svg"
           alt="clock icon"
@@ -79,7 +78,7 @@ const page = async ({ params, searchParams }: any) => {
         />
       </div>
       <ParsedHtml data={result.content} />
-      <div className="mt-8 flex flex-wrap gap-5">
+      <div className="sm:mt-8 mt-3 flex flex-wrap sm:gap-5 gap-3">
         {result.tags.map((tag: any) => (
           <Tags key={tag._id} _id={tag._id} name={tag.name} showCount={false} />
         ))}

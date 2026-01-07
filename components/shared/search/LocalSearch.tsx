@@ -55,7 +55,7 @@ const LocalSearch = ({
   return (
     <section className="flex md:flex-col max-sm:flex-col flex-1 gap-4">
       <div
-        className={`background-light800_darkgradient relative flex min-h-[56px] grow items-center gap-4 rounded-[10px] px-4 ${otherClasses}`}
+        className={`background-light800_darkgradient relative flex min-h-[40px] sm:min-h-[56px] grow items-center sm:gap-4 gap-2 rounded-[10px] sm:px-4 ${otherClasses}`}
       >
         {iconPosition === "left" && (
           <Image
@@ -63,7 +63,7 @@ const LocalSearch = ({
             width={24}
             height={24}
             alt="Search"
-            className="cursor-pointer"
+            className="cursor-pointer w-5"
           />
         )}
         <Input

@@ -24,7 +24,6 @@ const GlobalResult = () => {
       setisLoading(true);
       try {
         const res = await globalSearch({ query: global, type });
-        console.log(res)
         setresult(JSON.parse(res));
       } catch (error) {
         console.log(error);

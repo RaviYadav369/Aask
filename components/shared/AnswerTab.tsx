@@ -29,7 +29,7 @@ const AnswerTab = async ({ searchParams, userId, clerkId }: Props) => {
           createdAt={answer.createdAt}
         />
       ))}
-      <div className="mt-10 ">
+      <div className="sm:mt-5 mt-3 ">
         <Pagination
           pageNumber={searchParams?.page ? +searchParams.page : 1}
           isNext={result!.isNext}

@@ -11,11 +11,11 @@ interface ProfileLinkProp {
 export const ProfileLink = ({ imgUrl, href, title }: ProfileLinkProp) => {
   return (
     <div className="flex-center  gap-1">
-      <Image src={imgUrl} alt="icon" width={20} height={20} />
+      <Image src={imgUrl} alt="icon" width={20} height={20} className="w-5 h-5" />
       {href ? (
-        <Link href={href} className="text-blue-500 paragraph-medium">{title}</Link>
+        <Link href={href} className="text-blue-500 sm:paragraph-regular small-regular">{title}</Link>
       ) : (
-        <p className="paragraph-medium text-dark400_light700">{title}</p>
+        <p className="sm:paragraph-regular small-regular text-dark400_light700">{title}</p>
       )}
     </div>
   );

@@ -62,7 +62,6 @@ export async function deleteUser(params: DeleteUserParams) {
     if (!user) {
       throw new Error("User not found");
     }
-    console.log(user);
 
     // const userQuestionIds = await Question.find({author:user._id}).distinct('_id');
     // await Question.deleteMany({author:user._id});
@@ -250,7 +249,6 @@ export async function getSavedQuestions(params: GetSavedQuestionsParams) {
         { path: "author", model: User, select: "_id clerkId name picture" },
       ],
     });
-console.log('get saved question',user)
     if (!user) {
       throw new Error("User is not Found");
     }
