@@ -4,6 +4,7 @@ import React from "react";
 import "./globals.css";
 import "../styles/prism.css";
 import { Inter, Space_Grotesk } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 
 import type { Metadata } from "next";
 import { ThemeProvider } from "@/context/ThemeProvider";
@@ -48,6 +49,7 @@ export default function RootLayout({
             {children}
           </ThemeProvider>
         </ClerkProvider>
+        <Analytics />
       </body>
     </html>
   );
